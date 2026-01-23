@@ -26,9 +26,17 @@
           <input type="text" id="city-input" placeholder="Search for a city..." />
         </div>
         <button id="get-weather-btn">
-          <i class="fas fa-location-arrow"></i>
+          <i class="fas fa-search"></i>
           Search
         </button>
+        <button id="location-btn" class="location-btn" title="Use my location">
+          <i class="fas fa-location-crosshairs"></i>
+        </button>
+      </div>
+      
+      <div id="recent-searches" class="recent-searches hidden">
+        <h3>Recent Searches</h3>
+        <div id="recent-list" class="recent-list"></div>
       </div>
 
       <div id="loading" class="hidden">
@@ -37,6 +45,13 @@
       </div>
       
       <div id="weather-info" class="hidden">
+        <div class="controls">
+          <button id="unit-toggle" class="unit-toggle">°F</button>
+          <button id="favorite-btn" class="favorite-btn" title="Add to favorites">
+            <i class="far fa-heart"></i>
+          </button>
+        </div>
+        
         <div class="weather-icon-container">
           <i id="weather-icon" class="fas fa-sun"></i>
         </div>
@@ -46,7 +61,7 @@
         
         <div class="temperature-display">
           <span id="temperature"></span>
-          <span class="degree">°C</span>
+          <span class="degree" id="unit-symbol">°C</span>
         </div>
         
         <p id="description" class="description"></p>
@@ -83,6 +98,28 @@
               <span id="feels-like" class="detail-value"></span>
             </div>
           </div>
+        </div>
+        
+        <div class="sun-times">
+          <div class="sun-item">
+            <i class="fas fa-sunrise"></i>
+            <div class="sun-info">
+              <span class="sun-label">Sunrise</span>
+              <span id="sunrise" class="sun-value"></span>
+            </div>
+          </div>
+          <div class="sun-item">
+            <i class="fas fa-sunset"></i>
+            <div class="sun-info">
+              <span class="sun-label">Sunset</span>
+              <span id="sunset" class="sun-value"></span>
+            </div>
+          </div>
+        </div>
+        
+        <div id="forecast-section" class="forecast-section">
+          <h3>5-Day Forecast</h3>
+          <div id="forecast-container" class="forecast-container"></div>
         </div>
       </div>
       
